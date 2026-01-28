@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гачиакута Игры | Аниме-игровой портал</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #ff4c7a;
+            --accent-dark: #d81b60;
+            --text-color: #e6e6e6;
+            --text-secondary: #a0a0a0;
+            --card-bg: rgba(30, 30, 46, 0.8);
+            --border-color: #2d2d44;
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 76, 122, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(216, 27, 96, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(22, 33, 62, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-color), #ff8a9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 76, 122, 0.3);
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-color);
+            background-color: rgba(255, 76, 122, 0.1);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 70%;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 76, 122, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent-color);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(to right, var(--accent-color), #ff8a9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        /* Games Section */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .games-section {
+            padding: 70px 0;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-color);
+        }
+
+        .game-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .game-content {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .game-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .game-tag {
+            background-color: rgba(255, 76, 122, 0.2);
+            color: var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .game-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Interactive Game */
+        .interactive-game {
+            padding: 70px 0;
+            background-color: rgba(22, 33, 62, 0.5);
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .game-title {
+            margin-bottom: 30px;
+        }
+
+        .game-area {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            border: 2px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .game-ui {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .game-score, .game-timer {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .game-canvas {
+            width: 100%;
+            height: 300px;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .target {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: white;
+            transition: transform 0.1s;
+            box-shadow: 0 0 15px rgba(255, 76, 122, 0.7);
+        }
+
+        .target:hover {
+            transform: scale(1.1);
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            padding: 50px 0 20px;
+            margin-top: 70px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-column p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--card-bg);
+            border-radius: 50%;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .game-ui {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div>
+                    <div class="logo-text">ГАЧИАКУТА ИГРЫ</div>
+                    <div class="logo-subtitle">Погрузитесь в мир аниме-игр</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Главная</a></li>
+                    <li><a href="#games">Игры</a></li>
+                    <li><a href="#interactive">Интерактив</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#community">Сообщество</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <button class="btn btn-secondary">Вход</button>
+                <button class="btn btn-primary">Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Ощути дух <span class="highlight">Гачиакуты</span> в играх!</h1>
+                <p class="hero-subtitle">
+                    Добро пожаловать в уникальную коллекцию игр, вдохновленных аниме "Гачиакута". 
+                    Сражайтесь с монстрами-мутантами, исследуйте постапокалиптический мир и развивайте 
+                    свои способности в захватывающих игровых вселенных.
+                </p>
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button class="btn btn-primary" id="playNowBtn">
+                        <i class="fas fa-play"></i> Играть сейчас
+                    </button>
+                    <button class="btn btn-secondary" id="exploreBtn">
+                        <i class="fas fa-compass"></i> Исследовать игры
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Гачиакута игры">
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games-section" id="games">
+        <div class="container">
+            <h2 class="section-title">Популярные игры</h2>
+            <div class="games-grid">
+                <!-- Game 1 -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(45deg, #1a1a2e, #d81b60); display: flex; justify-content: center; align-items: center;">
+                        <i class="fas fa-fist-raised" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Мутанты Абасса</h3>
+                        <p class="game-description">
+                            Сразитесь с мутантами в постапокалиптическом мире. Используйте уникальные способности, чтобы выжить и победить.
+                        </p>
+                        <div class="game-tags">
+                            <span class="game-tag">Экшен</span>
+                            <span class="game-tag">РПГ</span>
+                            <span class="game-tag">Постапокалипсис</span>
+                        </div>
+                        <div class="game-stats">
+                            <div class="game-stat">
+                                <i class="fas fa-users"></i>
+                                <span>15.7K игроков</span>
+                            </div>
+                            <div class="game-stat">
+                                <i class="fas fa-star"></i>
+                                <span>4.8/5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(45deg, #16213e, #4cc9f0); display: flex; justify-content: center; align-items: center;">
+                        <i class="fas fa-search" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Расследование Рудо</h3>
+                        <p class="game-description">
+                            Помогите Рудо расследовать таинственные исчезновения в подземном городе. Решайте головоломки и раскрывайте секреты.
+                        </p>
+                        <div class="game-tags">
+                            <span class="game-tag">Детектив</span>
+                            <span class="game-tag">Головоломка</span>
+                            <span class="game-tag">Приключение</span>
+                        </div>
+                        <div class="game-stats">
+                            <div class="game-stat">
+                                <i class="fas fa-users"></i>
+                                <span>9.2K игроков</span>
+                            </div>
+                            <div class="game-stat">
+                                <i class="fas fa-star"></i>
+                                <span>4.6/5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(45deg, #0f3460, #ff4c7a); display: flex; justify-content: center; align-items: center;">
+                        <i class="fas fa-shield-alt" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Защитники Неба</h3>
+                        <p class="game-description">
+                            Объединитесь с другими игроками, чтобы защитить небесный город от угроз. Совершенствуйте свою броню и оружие.
+                        </p>
+                        <div class="game-tags">
+                            <span class="game-tag">Кооператив</span>
+                            <span class="game-tag">Защита</span>
+                            <span class="game-tag">Стратегия</span>
+                        </div>
+                        <div class="game-stats">
+                            <div class="game-stat">
+                                <i class="fas fa-users"></i>
+                                <span>22.4K игроков</span>
+                            </div>
+                            <div class="game-stat">
+                                <i class="fas fa-star"></i>
+                                <span>4.9/5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Game Section -->
+    <section class="interactive-game" id="interactive">
+        <div class="container">
+            <h2 class="section-title">Интерактивная игра: Охота на мутантов</h2>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="game-ui">
+                        <div class="game-score">Счёт: <span id="scoreValue">0</span></div>
+                        <div class="game-timer">Время: <span id="timerValue">30</span>с</div>
+                    </div>
+                    <div class="game-canvas" id="gameCanvas">
+                        <!-- Targets will be generated here by JavaScript -->
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn btn-primary" id="startGameBtn">
+                            <i class="fas fa-play"></i> Начать игру
+                        </button>
+                        <button class="btn btn-secondary" id="resetGameBtn">
+                            <i class="fas fa-redo"></i> Сбросить
+                        </button>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 20px;">
+                    Кликайте на появляющихся мутантов, чтобы набрать очки. У вас есть 30 секунд!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>О Гачиакута Игры</h3>
+                    <p>
+                        Мы создаем уникальные игровые впечатления, вдохновленные вселенной аниме "Гачиакута". 
+                        Наша цель — предоставить фанатам возможность погрузиться в любимую вселенную через интерактивные игры.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-reddit"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Главная</a></li>
+                        <li><a href="#games">Все игры</a></li>
+                        <li><a href="#interactive">Интерактивные игры</a></li>
+                        <li><a href="#">Новости</a></li>
+                        <li><a href="#">Форум</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column" id="community">
+                    <h3>Присоединяйтесь к сообществу</h3>
+                    <p>
+                        Станьте частью нашего растущего сообщества фанатов Гачиакуты. Участвуйте в обсуждениях, 
+                        предлагайте идеи для новых игр и получайте эксклюзивный контент.
+                    </p>
+                    <button class="btn btn-primary" style="margin-top: 15px;">
+                        <i class="fas fa-user-plus"></i> Присоединиться
+                    </button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Гачиакута Игры. Все права защищены. Вселенная "Гачиакута" принадлежит её создателям.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive Game Logic
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameCanvas = document.getElementById('gameCanvas');
+            const scoreValue = document.getElementById('scoreValue');
+            const timerValue = document.getElementById('timerValue');
+            const startGameBtn = document.getElementById('startGameBtn');
+            const resetGameBtn = document.getElementById('resetGameBtn');
+            const playNowBtn = document.getElementById('playNowBtn');
+            const exploreBtn = document.getElementById('exploreBtn');
+            
+            let score = 0;
+            let timeLeft = 30;
+            let gameActive = false;
+            let timerInterval;
+            let targetInterval;
+            
+            // Начать игру
+            startGameBtn.addEventListener('click', function() {
+                if (gameActive) return;
+                
+                resetGame();
+                gameActive = true;
+                score = 0;
+                timeLeft = 30;
+                scoreValue.textContent = score;
+                timerValue.textContent = timeLeft;
+                
+                // Запуск таймера
+                timerInterval = setInterval(function() {
+                    timeLeft--;
+                    timerValue.textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        endGame();
+                    }
+                }, 1000);
+                
+                // Создание целей
+                targetInterval = setInterval(createTarget, 800);
+                
+                // Создать первую цель сразу
+                createTarget();
+                
+                // Изменить текст кнопки
+                startGameBtn.innerHTML = '<i class="fas fa-pause"></i> Пауза';
+                startGameBtn.onclick = pauseGame;
+            });
+            
+            // Сбросить игру
+            resetGameBtn.addEventListener('click', resetGame);
+            
+            // Кнопки в герое
+            playNowBtn.addEventListener('click', function() {
+                document.getElementById('interactive').scrollIntoView({behavior: 'smooth'});
+                setTimeout(() => {
+                    startGameBtn.click();
+                }, 500);
+            });
+            
+            exploreBtn.addEventListener('click', function() {
+                document.getElementById('games').scrollIntoView({behavior: 'smooth'});
+            });
+            
+            // Создание цели
+            function createTarget() {
+                if (!gameActive) return;
+                
+                const target = document.createElement('div');
+                target.className = 'target';
+                target.innerHTML = '<i class="fas fa-skull-crossbones"></i>';
+                
+                // Случайная позиция
+                const maxX = gameCanvas.offsetWidth - 60;
+                const maxY = gameCanvas.offsetHeight - 60;
+                const x = Math.floor(Math.random() * maxX);
+                const y = Math.floor(Math.random() * maxY);
+                
+                target.style.left = x + 'px';
+                target.style.top = y + 'px';
+                
+                // Случайный цвет
+                const colors = ['#ff4c7a', '#d81b60', '#4cc9f0', '#9d4edd', '#ff9e00'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                target.style.backgroundColor = color;
+                
+                // Обработчик клика
+                target.addEventListener('click', function() {
+                    if (!gameActive) return;
+                    
+                    score += 10;
+                    scoreValue.textContent = score;
+                    
+                    // Анимация при клике
+                    this.style.transform = 'scale(1.5)';
+                    this.style.opacity = '0.7';
+                    
+                    setTimeout(() => {
+                        this.remove();
+                    }, 200);
+                });
+                
+                gameCanvas.appendChild(target);
+                
+                // Автоматическое удаление через 2 секунды
+                setTimeout(() => {
+                    if (target.parentNode) {
+                        target.remove();
+                    }
+                }, 2000);
+            }
+            
+            // Пауза игры
+            function pauseGame() {
+                if (!gameActive) return;
+                
+                gameActive = false;
+                clearInterval(timerInterval);
+                clearInterval(targetInterval);
+                
+                // Изменить текст кнопки
+                startGameBtn.innerHTML = '<i class="fas fa-play"></i> Продолжить';
+                startGameBtn.onclick = function() {
+                    gameActive = true;
+                    
+                    // Возобновить таймер
+                    timerInterval = setInterval(function() {
+                        timeLeft--;
+                        timerValue.textContent = timeLeft;
+                        
+                        if (timeLeft <= 0) {
+                            endGame();
+                        }
+                    }, 1000);
+                    
+                    // Возобновить создание целей
+                    targetInterval = setInterval(createTarget, 800);
+                    
+                    // Изменить текст кнопки
+                    startGameBtn.innerHTML = '<i class="fas fa-pause"></i> Пауза';
+                    startGameBtn.onclick = pauseGame;
+                };
+            }
+            
+            // Завершение игры
+            function endGame() {
+                gameActive = false;
+                clearInterval(timerInterval);
+                clearInterval(targetInterval);
+                
+                // Удалить все цели
+                const targets = document.querySelectorAll('.target');
+                targets.forEach(target => target.remove());
+                
+                // Показать результат
+                let message = `Игра окончена! Ваш счёт: ${score}`;
+                if (score > 200) {
+                    message += " Отличный результат! Вы настоящий охотник на мутантов!";
+                } else if (score > 100) {
+                    message += " Хороший результат! Продолжайте тренироваться!";
+                } else {
+                    message += " Неплохо для начала! Попробуйте ещё раз!";
+                }
+                
+                alert(message);
+                
+                // Сбросить кнопку
+                startGameBtn.innerHTML = '<i class="fas fa-play"></i> Начать игру';
+                startGameBtn.onclick = function() {
+                    startGameBtn.click();
+                };
+            }
+            
+            // Сброс игры
+            function resetGame() {
+                gameActive = false;
+                clearInterval(timerInterval);
+                clearInterval(targetInterval);
+                
+                score = 0;
+                timeLeft = 30;
+                scoreValue.textContent = score;
+                timerValue.textContent = timeLeft;
+                
+                // Удалить все цели
+                const targets = document.querySelectorAll('.target');
+                targets.forEach(target => target.remove());
+                
+                // Сбросить кнопку
+                startGameBtn.innerHTML = '<i class="fas fa-play"></i> Начать игру';
+                startGameBtn.onclick = function() {
+                    startGameBtn.click();
+                };
+            }
+            
+            // Навигация
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    if (targetId) {
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({behavior: 'smooth'});
+                        }
+                    }
+                });
+            });
+            
+            // Анимация карточек при прокрутке
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за карточками игр
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
